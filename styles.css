@@ -794,45 +794,47 @@ h2 {
 .xp-company-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
+}
+.co-badge,
+.co-logo {
+  width: 92px;
+  height: 46px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px -4px rgba(0, 0, 0, 0.2);
 }
 .co-badge {
-  width: 40px;
-  height: 40px;
-  border-radius: 11px;
-  display: grid;
-  place-items: center;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.78rem;
   font-weight: 700;
+  letter-spacing: 0.14em;
   color: var(--c, var(--amber));
-  background: color-mix(in srgb, var(--c, var(--amber)) 13%, transparent);
+  background: color-mix(in srgb, var(--c, var(--amber)) 11%, var(--surface));
   border: 1px solid color-mix(in srgb, var(--c, var(--amber)) 32%, transparent);
-  flex-shrink: 0;
 }
 .co-logo {
-  height: 42px;
-  min-width: 44px;
-  padding: 6px 8px;
-  border-radius: 11px;
-  display: grid;
-  place-items: center;
-  background: rgba(255, 255, 255, 0.96);
+  padding: 5px 8px;
+  background: #ffffff;
   border: 1px solid rgba(15, 23, 42, 0.12);
-  box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.25);
-  flex-shrink: 0;
-}
-.co-logo.wide {
-  padding: 5px 10px;
-  min-width: 78px;
 }
 .co-logo img {
   display: block;
-  max-height: 28px;
-  max-width: 82px;
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 100%;
+  max-height: 34px;
+  max-width: 76px;
   object-fit: contain;
+}
+.co-logo img.logo-mark {
+  max-height: 28px;
+  max-width: 28px;
+}
+[data-theme="light"] .co-badge,
+[data-theme="light"] .co-logo {
+  box-shadow: 0 1px 4px -2px rgba(15, 23, 42, 0.14);
 }
 .spot-crest.spot-logo {
   background: rgba(255, 255, 255, 0.96);
