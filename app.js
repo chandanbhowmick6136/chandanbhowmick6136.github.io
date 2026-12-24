@@ -710,7 +710,6 @@
     { label: 'Jump to Contact', hint: '#contact', run: () => (location.hash = '#contact') },
     { label: 'Copy Email Address', hint: PROFILE.email, run: copyEmail },
     { label: 'Open LinkedIn Profile', hint: 'external', run: () => window.open(PROFILE.linkedin, '_blank', 'noopener') },
-    { label: 'Open GitHub Profile', hint: 'external', run: () => window.open(PROFILE.github, '_blank', 'noopener') },
     { label: 'Toggle Light / Dark Theme', hint: 'UI', run: toggleTheme },
   ];
 
