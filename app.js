@@ -216,12 +216,17 @@
      2. Bespoke Schematic SVGs for Case Studies
      ------------------------------------------------------------------------ */
   const SCHEMATICS = {
-    nlsearch: (c) => `
+    nlsearch: () => `
       <svg viewBox="0 0 420 130" aria-hidden="true">
         <path class="arch-rail" d="M108 65 H132M210 65 H234M318 65 H340"/>
         <path class="arch-flow" pathLength="100" d="M108 65 H132" stroke="var(--teal)"/>
         <path class="arch-flow d2" pathLength="100" d="M210 65 H234" stroke="var(--amber)"/>
         <path class="arch-flow d3" pathLength="100" d="M318 65 H340" stroke="var(--blue)"/>
+        <g fill="var(--svg-dot-bg)" stroke-width="1.5">
+          <circle cx="108" cy="65" r="2.8" stroke="var(--teal)"/><circle cx="132" cy="65" r="2.8" stroke="var(--teal)"/>
+          <circle cx="210" cy="65" r="2.8" stroke="var(--amber)"/><circle cx="234" cy="65" r="2.8" stroke="var(--amber)"/>
+          <circle cx="318" cy="65" r="2.8" stroke="var(--blue)"/><circle cx="340" cy="65" r="2.8" stroke="var(--blue)"/>
+        </g>
         <rect x="18" y="34" width="90" height="62" rx="10" fill="var(--teal-soft)" stroke="var(--teal)" stroke-opacity="0.55"/>
         <text x="63" y="60" text-anchor="middle" fill="var(--svg-text)" font-size="10.2" font-weight="700">NL / Boolean</text>
         <text x="63" y="76" text-anchor="middle" fill="var(--teal)" font-size="8.2" font-family="JetBrains Mono, monospace">PLAIN TEXT</text>
@@ -300,8 +305,12 @@
         <rect x="184" y="42" width="58" height="36" rx="8" fill="var(--amber-soft)" stroke="var(--amber)" stroke-opacity="0.5"/>
         <text x="213" y="64" text-anchor="middle" fill="var(--svg-text)" font-size="9" font-weight="700">MySQL</text>
       </svg>`,
-    ml: (c) => `
+    ml: () => `
       <svg viewBox="0 0 280 120" aria-hidden="true">
+        <path class="arch-rail" d="M22 60 H46 M234 44 H258 M234 76 H258"/>
+        <path class="arch-flow" pathLength="100" d="M22 60 H46" stroke="var(--teal)"/>
+        <path class="arch-flow d2" pathLength="100" d="M234 44 H258" stroke="var(--teal)"/>
+        <path class="arch-flow d3" pathLength="100" d="M234 76 H258" stroke="var(--amber)"/>
         <g class="arch-rail">
           <line x1="60" y1="32" x2="140" y2="28"/><line x1="60" y1="32" x2="140" y2="60"/><line x1="60" y1="32" x2="140" y2="92"/>
           <line x1="60" y1="60" x2="140" y2="28"/><line x1="60" y1="60" x2="140" y2="60"/><line x1="60" y1="60" x2="140" y2="92"/>
@@ -317,7 +326,11 @@
           <circle cx="60" cy="32" r="7" stroke="var(--teal)"/><circle cx="60" cy="60" r="7" stroke="var(--teal)"/><circle cx="60" cy="88" r="7" stroke="var(--teal)"/>
           <circle cx="140" cy="28" r="8" stroke="var(--blue)"/><circle cx="140" cy="60" r="8" stroke="var(--blue)"/><circle cx="140" cy="92" r="8" stroke="var(--blue)"/>
         </g>
-        <circle cx="220" cy="44" r="9" fill="var(--teal)"/><circle cx="220" cy="76" r="9" fill="var(--amber)"/>
+        <circle cx="220" cy="44" r="8.5" fill="var(--svg-dot-bg)" stroke="var(--teal)" stroke-width="2.2"/>
+        <circle cx="220" cy="44" r="3.5" fill="var(--teal)"/>
+        <circle cx="220" cy="76" r="8.5" fill="var(--svg-dot-bg)" stroke="var(--amber)" stroke-width="2.2"/>
+        <circle cx="220" cy="76" r="3.5" fill="var(--amber)"/>
+        <text x="140" y="112" text-anchor="middle" fill="var(--svg-muted)" font-size="7.5" font-family="JetBrains Mono, monospace">DJANGO BOT API · TENSORFLOW ML</text>
       </svg>`,
     map: (c) => `
       <svg viewBox="0 0 280 120" aria-hidden="true">
@@ -333,13 +346,21 @@
         <circle cx="168" cy="40" r="5" fill="var(--blue)"/><circle cx="212" cy="72" r="5" fill="var(--teal)"/>
         <text x="140" y="65" text-anchor="middle" fill="var(--svg-text)" font-size="14" font-weight="800">52 US DISTRICTS</text>
       </svg>`,
-    wave: (c) => `
+    wave: () => `
       <svg viewBox="0 0 280 120" aria-hidden="true">
-        <path class="arch-rail" d="M16 64 H52 L68 32 L86 92 L106 24 L124 84 L142 64 H176 L192 40 L208 82 L222 52 L236 64 H264"/>
-        <path class="arch-flow" pathLength="100" d="M16 64 H52 L68 32 L86 92 L106 24 L124 84 L142 64 H176 L192 40 L208 82 L222 52 L236 64 H264" stroke="var(--teal)"/>
-        <circle cx="106" cy="24" r="4.5" fill="var(--amber)"/>
-        <circle cx="236" cy="64" r="4.5" fill="var(--teal)"/>
-        <text x="140" y="109" text-anchor="middle" fill="var(--svg-muted)" font-size="9" font-family="JetBrains Mono, monospace">MQTT TELEMETRY · CHILLER POC</text>
+        <rect x="14" y="34" width="52" height="44" rx="9" fill="var(--teal-soft)" stroke="var(--teal)" stroke-opacity="0.55"/>
+        <text x="40" y="54" text-anchor="middle" fill="var(--teal)" font-size="7.2" font-family="JetBrains Mono, monospace">SENSOR</text>
+        <text x="40" y="67" text-anchor="middle" fill="var(--svg-text)" font-size="9" font-weight="700">MQTT</text>
+        <path class="arch-rail" d="M66 56 H86 L96 34 L110 78 L126 26 L142 74 L156 56 H172 L182 40 L194 70 L204 56 H214"/>
+        <path class="arch-flow" pathLength="100" d="M66 56 H86 L96 34 L110 78 L126 26 L142 74 L156 56 H172 L182 40 L194 70 L204 56 H214" stroke="var(--teal)"/>
+        <g fill="var(--svg-dot-bg)" stroke-width="1.5">
+          <circle cx="66" cy="56" r="2.8" stroke="var(--teal)"/><circle cx="214" cy="56" r="2.8" stroke="var(--amber)"/>
+        </g>
+        <circle cx="126" cy="26" r="3.5" fill="var(--amber)"/>
+        <rect x="214" y="34" width="52" height="44" rx="9" fill="var(--amber-soft)" stroke="var(--amber)" stroke-opacity="0.55"/>
+        <text x="240" y="54" text-anchor="middle" fill="var(--amber)" font-size="7.2" font-family="JetBrains Mono, monospace">API</text>
+        <text x="240" y="67" text-anchor="middle" fill="var(--svg-text)" font-size="9" font-weight="700">Django</text>
+        <text x="140" y="106" text-anchor="middle" fill="var(--svg-muted)" font-size="7.6" font-family="JetBrains Mono, monospace">MQTT TELEMETRY · CHILLER POC</text>
       </svg>`,
     suite: (c) => `
       <svg viewBox="0 0 420 130" aria-hidden="true">
@@ -369,19 +390,52 @@
         <path class="arch-rail" d="M74 60 H98M182 60 H206"/>
         <path class="arch-flow" pathLength="100" d="M74 60 H98" stroke="var(--amber)"/>
         <path class="arch-flow d2" pathLength="100" d="M182 60 H206" stroke="var(--teal)"/>
-        <rect x="14" y="26" width="60" height="68" rx="9" fill="var(--amber-soft)" stroke="var(--amber)" stroke-opacity="0.55"/>
-        <rect x="25" y="39" width="38" height="5" rx="2.5" fill="var(--amber)" fill-opacity="0.72"/>
-        <rect x="25" y="50" width="30" height="4" rx="2" fill="var(--amber)" fill-opacity="0.4"/>
-        <rect x="25" y="60" width="36" height="4" rx="2" fill="var(--amber)" fill-opacity="0.4"/>
+        <path class="arch-rail" d="M236 94 V104 Q236 108 230 108 H146 Q140 108 140 104 V96"/>
+        <path class="arch-flow d3" pathLength="100" d="M236 94 V104 Q236 108 230 108 H146 Q140 108 140 104 V96" stroke="var(--blue)"/>
+        <g fill="var(--svg-dot-bg)" stroke-width="1.5">
+          <circle cx="74" cy="60" r="2.8" stroke="var(--amber)"/><circle cx="98" cy="60" r="2.8" stroke="var(--amber)"/>
+          <circle cx="182" cy="60" r="2.8" stroke="var(--teal)"/><circle cx="206" cy="60" r="2.8" stroke="var(--teal)"/>
+          <circle cx="236" cy="94" r="2.6" stroke="var(--blue)"/><circle cx="140" cy="96" r="2.6" stroke="var(--blue)"/>
+        </g>
+        <rect x="14" y="24" width="60" height="72" rx="9" fill="var(--amber-soft)" stroke="var(--amber)" stroke-opacity="0.55"/>
+        <rect x="25" y="37" width="38" height="5" rx="2.5" fill="var(--amber)" fill-opacity="0.72"/>
+        <rect x="25" y="48" width="30" height="4" rx="2" fill="var(--amber)" fill-opacity="0.4"/>
+        <rect x="25" y="58" width="36" height="4" rx="2" fill="var(--amber)" fill-opacity="0.4"/>
         <text x="44" y="83" text-anchor="middle" fill="var(--svg-text)" font-size="7.5" font-weight="700" font-family="JetBrains Mono, monospace">SCAN</text>
         <rect x="98" y="24" width="84" height="72" rx="10" fill="var(--svg-node)" stroke="var(--teal)" stroke-opacity="0.68"/>
         <text x="140" y="47" text-anchor="middle" fill="var(--teal)" font-size="7.5" font-family="JetBrains Mono, monospace">VISION OCR</text>
         <text x="140" y="63" text-anchor="middle" fill="var(--svg-text)" font-size="9.6" font-weight="700">Qwen2.5-VL</text>
         <text x="140" y="79" text-anchor="middle" fill="var(--svg-sub)" font-size="7.3" font-family="JetBrains Mono, monospace">HI · MR · EN</text>
-        <rect x="206" y="26" width="60" height="68" rx="9" fill="var(--blue-soft)" stroke="var(--blue)" stroke-opacity="0.58"/>
-        <text x="236" y="51" text-anchor="middle" fill="var(--blue)" font-size="7.3" font-family="JetBrains Mono, monospace">INDIA POST</text>
-        <text x="236" y="67" text-anchor="middle" fill="var(--svg-text)" font-size="9" font-weight="700">JSON / CSV</text>
-        <text x="236" y="81" text-anchor="middle" fill="var(--svg-sub)" font-size="7" font-family="JetBrains Mono, monospace">VALIDATED</text>
+        <rect x="206" y="24" width="60" height="70" rx="9" fill="var(--blue-soft)" stroke="var(--blue)" stroke-opacity="0.58"/>
+        <text x="236" y="49" text-anchor="middle" fill="var(--blue)" font-size="7.3" font-family="JetBrains Mono, monospace">INDIA POST</text>
+        <text x="236" y="65" text-anchor="middle" fill="var(--svg-text)" font-size="9" font-weight="700">JSON / CSV</text>
+        <text x="236" y="80" text-anchor="middle" fill="var(--svg-sub)" font-size="7" font-family="JetBrains Mono, monospace">VALIDATED</text>
+      </svg>`,
+    pdfstudio: () => `
+      <svg viewBox="0 0 280 120" aria-hidden="true">
+        <path class="arch-rail" d="M74 60 H98M182 60 H206"/>
+        <path class="arch-flow" pathLength="100" d="M74 60 H98" stroke="var(--blue)"/>
+        <path class="arch-flow d2" pathLength="100" d="M182 60 H206" stroke="var(--teal)"/>
+        <path class="arch-rail" d="M140 24 V14 H236 V24"/>
+        <path class="arch-flow d3" pathLength="100" d="M140 24 V14 H236 V24" stroke="var(--amber)"/>
+        <g fill="var(--svg-dot-bg)" stroke-width="1.5">
+          <circle cx="74" cy="60" r="2.8" stroke="var(--blue)"/><circle cx="98" cy="60" r="2.8" stroke="var(--blue)"/>
+          <circle cx="182" cy="60" r="2.8" stroke="var(--teal)"/><circle cx="206" cy="60" r="2.8" stroke="var(--teal)"/>
+          <circle cx="140" cy="24" r="2.6" stroke="var(--amber)"/><circle cx="236" cy="24" r="2.6" stroke="var(--amber)"/>
+        </g>
+        <rect x="14" y="24" width="60" height="72" rx="9" fill="var(--blue-soft)" stroke="var(--blue)" stroke-opacity="0.55"/>
+        <text x="44" y="48" text-anchor="middle" fill="var(--blue)" font-size="7.2" font-family="JetBrains Mono, monospace">INPUT</text>
+        <text x="44" y="64" text-anchor="middle" fill="var(--svg-text)" font-size="9.2" font-weight="700">PDF / CSV</text>
+        <text x="44" y="79" text-anchor="middle" fill="var(--svg-sub)" font-size="6.9" font-family="JetBrains Mono, monospace">XLSX · .NUM</text>
+        <rect x="98" y="24" width="84" height="72" rx="10" fill="var(--svg-node)" stroke="var(--teal)" stroke-opacity="0.68"/>
+        <text x="140" y="46" text-anchor="middle" fill="var(--teal)" font-size="7.3" font-family="JetBrains Mono, monospace">OPENCV + ONNX</text>
+        <text x="140" y="62" text-anchor="middle" fill="var(--svg-text)" font-size="9.6" font-weight="700">RapidOCR</text>
+        <text x="140" y="78" text-anchor="middle" fill="var(--svg-sub)" font-size="7.1" font-family="JetBrains Mono, monospace">IPC · PYMUPDF</text>
+        <rect x="206" y="24" width="60" height="72" rx="9" fill="var(--amber-soft)" stroke="var(--amber)" stroke-opacity="0.58"/>
+        <text x="236" y="48" text-anchor="middle" fill="var(--amber)" font-size="7.2" font-family="JetBrains Mono, monospace">STUDIO</text>
+        <text x="236" y="64" text-anchor="middle" fill="var(--svg-text)" font-size="9.2" font-weight="700">Batch PDF</text>
+        <text x="236" y="79" text-anchor="middle" fill="var(--svg-sub)" font-size="6.9" font-family="JetBrains Mono, monospace">PRINT-READY</text>
+        <text x="140" y="111" text-anchor="middle" fill="var(--svg-muted)" font-size="7.2" font-family="JetBrains Mono, monospace">OPTIONAL GEMINI VISION REFINEMENT</text>
       </svg>`,
   };
 
@@ -428,9 +482,27 @@
       impact: 'Public open-source reference pipeline covering multimodal Vision OCR, address verification, caching, concurrency, and structured JSON/CSV export.',
     },
     {
+      id: 'pdf-form-studio',
+      group: 'ai',
+      color: '#60a5fa',
+      art: 'pdfstudio',
+      org: 'Open Source · AI / CV',
+      year: '2026',
+      repoUrl: 'https://github.com/chandanbhowmick6136/pdf-form-studio',
+      title: 'PDF Form Studio (OpenCV & RapidOCR)',
+      summary: 'Electron + Python desktop studio that auto-detects multi-card PDF/image templates with OpenCV & offline RapidOCR (ONNX), maps multilingual spreadsheets (English + Devanagari), and exports print-ready batch PDFs.',
+      tags: ['Electron', 'Python', 'OpenCV', 'RapidOCR (ONNX)', 'PyMuPDF', 'Gemini Vision'],
+      problem: 'Filling multi-card print templates from varied CSV, Excel, and Apple Numbers spreadsheets required tedious manual alignment, language matching, and error-prone batch layout checks.',
+      solution: [
+        'Architected a desktop Electron UI backed by an auto-restarting Python stdio JSON-RPC IPC engine (with HTTP fallback).',
+        'Combined OpenCV grid/box/underline detection (1×1, 2×2, 4×2), PyMuPDF vector reading, offline RapidOCR (ONNX Runtime), and optional Gemini 2.0 Flash Vision refinement.',
+        'Built fuzzy multilingual header matching (English + Devanagari), value-type sniffing, Apple .numbers support, drag-and-drop JSON profile designer, and live batch PDF preview/export.',
+      ],
+      impact: 'Public open-source studio delivering an offline-first 4-step workflow from scanned template detection to print-ready batch card generation.',
+    },
+    {
       id: 'magnit-modernization',
       group: 'platform',
-      wide: true,
       color: '#e8a23a',
       art: 'modernize',
       org: 'Magnit Global',
