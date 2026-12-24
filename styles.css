@@ -810,6 +810,40 @@ h2 {
   border: 1px solid color-mix(in srgb, var(--c, var(--amber)) 32%, transparent);
   flex-shrink: 0;
 }
+.co-logo {
+  height: 42px;
+  min-width: 44px;
+  padding: 6px 8px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 2px 10px -4px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+.co-logo.wide {
+  padding: 5px 10px;
+  min-width: 78px;
+}
+.co-logo img {
+  display: block;
+  max-height: 28px;
+  max-width: 82px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.spot-crest.spot-logo {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(232, 162, 58, 0.48);
+  padding: 6px;
+}
+.spot-crest.spot-logo img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+}
 .xp-card h3 {
   margin: 0;
   font-size: 1.1rem;
