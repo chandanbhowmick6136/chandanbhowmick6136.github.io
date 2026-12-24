@@ -364,6 +364,25 @@
         <rect x="298" y="72" width="56" height="6" rx="3" fill="var(--blue)" fill-opacity="0.34"/>
         <text x="339" y="92" text-anchor="middle" fill="var(--svg-sub)" font-size="8.5" font-family="JetBrains Mono, monospace">PAYROLL</text>
       </svg>`,
+    ocr: () => `
+      <svg viewBox="0 0 280 120" aria-hidden="true">
+        <path class="arch-rail" d="M74 60 H98M182 60 H206"/>
+        <path class="arch-flow" pathLength="100" d="M74 60 H98" stroke="var(--amber)"/>
+        <path class="arch-flow d2" pathLength="100" d="M182 60 H206" stroke="var(--teal)"/>
+        <rect x="14" y="26" width="60" height="68" rx="9" fill="var(--amber-soft)" stroke="var(--amber)" stroke-opacity="0.55"/>
+        <rect x="25" y="39" width="38" height="5" rx="2.5" fill="var(--amber)" fill-opacity="0.72"/>
+        <rect x="25" y="50" width="30" height="4" rx="2" fill="var(--amber)" fill-opacity="0.4"/>
+        <rect x="25" y="60" width="36" height="4" rx="2" fill="var(--amber)" fill-opacity="0.4"/>
+        <text x="44" y="83" text-anchor="middle" fill="var(--svg-text)" font-size="7.5" font-weight="700" font-family="JetBrains Mono, monospace">SCAN</text>
+        <rect x="98" y="24" width="84" height="72" rx="10" fill="var(--svg-node)" stroke="var(--teal)" stroke-opacity="0.68"/>
+        <text x="140" y="47" text-anchor="middle" fill="var(--teal)" font-size="7.5" font-family="JetBrains Mono, monospace">VISION OCR</text>
+        <text x="140" y="63" text-anchor="middle" fill="var(--svg-text)" font-size="9.6" font-weight="700">Qwen2.5-VL</text>
+        <text x="140" y="79" text-anchor="middle" fill="var(--svg-sub)" font-size="7.3" font-family="JetBrains Mono, monospace">HI · MR · EN</text>
+        <rect x="206" y="26" width="60" height="68" rx="9" fill="var(--blue-soft)" stroke="var(--blue)" stroke-opacity="0.58"/>
+        <text x="236" y="51" text-anchor="middle" fill="var(--blue)" font-size="7.3" font-family="JetBrains Mono, monospace">INDIA POST</text>
+        <text x="236" y="67" text-anchor="middle" fill="var(--svg-text)" font-size="9" font-weight="700">JSON / CSV</text>
+        <text x="236" y="81" text-anchor="middle" fill="var(--svg-sub)" font-size="7" font-family="JetBrains Mono, monospace">VALIDATED</text>
+      </svg>`,
   };
 
   /* ------------------------------------------------------------------------
@@ -390,8 +409,28 @@
       impact: 'Part of 10+ generative AI features shipped to production in ~18 months (mid-2025 POC to late-2026 production) across an 8-migration, 12+ table PostgreSQL AI data layer with caching and per-company feature flags.',
     },
     {
+      id: 'registration-pipeline',
+      group: 'ai',
+      color: '#e8a23a',
+      art: 'ocr',
+      org: 'Open Source · AI',
+      year: '2026',
+      repoUrl: 'https://github.com/chandanbhowmick6136/registration-pipeline',
+      title: 'Handwritten Form OCR & India Post Pipeline',
+      summary: 'Multimodal OCR pipeline that parses scanned handwritten Hindi, Marathi, and English forms with Ollama (Qwen2.5-VL) or Gemini, verifies addresses via India Post API, and exports JSON/CSV.',
+      tags: ['Python', 'FastAPI', 'Qwen2.5-VL', 'Pydantic v2', 'React', 'Docker'],
+      problem: 'Scanned handwritten registration forms in Hindi, Marathi, and English need accurate transliteration into English, structured field extraction, and verified postal addresses before downstream processing.',
+      solution: [
+        'Built a FastAPI + async CLI pipeline extracting structured Pydantic v2 JSON using local Ollama (qwen2.5vl:7b) or Gemini Cloud API with rate limiting (15 RPM) and PDF page guardrails.',
+        'Integrated India Post API (api.postalpincode.in) with fuzzy matching (0.70 threshold) to validate postal addresses and flag low-confidence entries for review, backed by a SQLite pincode cache.',
+        'Packaged the React/Vite upload dashboard, Nginx reverse proxy, and FastAPI backend cleanly with Docker Compose.',
+      ],
+      impact: 'Public open-source reference pipeline covering multimodal Vision OCR, address verification, caching, concurrency, and structured JSON/CSV export.',
+    },
+    {
       id: 'magnit-modernization',
       group: 'platform',
+      wide: true,
       color: '#e8a23a',
       art: 'modernize',
       org: 'Magnit Global',
@@ -427,7 +466,6 @@
     {
       id: 'justdial-search',
       group: 'data',
-      wide: true,
       color: '#60a5fa',
       art: 'search',
       org: 'Justdial',
@@ -515,7 +553,6 @@
     {
       id: 'custom-enterprise-suite',
       group: 'leadership',
-      wide: true,
       color: '#e8a23a',
       art: 'suite',
       org: 'Independent · Freelance',
@@ -564,7 +601,7 @@
           <p>${p.summary}</p>
           <div class="xp-tags">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>
           <div class="work-foot">
-            <span>View architecture notes</span>
+            <span>${p.repoUrl ? 'Open source · View notes' : 'View architecture notes'}</span>
             <span aria-hidden="true">→</span>
           </div>
         </div>
@@ -623,6 +660,7 @@
         <h4>Stack &amp; Technologies</h4>
         <div class="xp-tags" style="margin-top:8px">${p.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>
       </div>
+      ${p.repoUrl ? `<div style="padding-top:6px"><a class="btn btn-primary btn-sm" href="${p.repoUrl}" target="_blank" rel="noopener">View source repository ↗</a></div>` : ''}
     `;
     drawerBackdrop.classList.add('open');
     drawerBackdrop.setAttribute('aria-hidden', 'false');
